@@ -1,0 +1,9 @@
+# IDE
+.idea
+# Ignore Gradle project-specific cache directory
+.gradle
+
+# Ignore Gradle build output directory
+build
+
+/app/src/test/nodejs-test-app/node_modules/

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Advertisement</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 400px;
+            padding: 6px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Register Advertisement</h1>
+
+<form method="post" action="add-ad">
+    <label>Customer Name</label>
+    <input type="text" name="customerName" required>
+
+    <label>Customer Email</label>
+    <input type="email" name="customerEmail">
+
+    <label>Target URL</label>
+    <input type="url" name="targetUrl" required>
+
+    <label>Display Text</label>
+    <textarea name="displayText" rows="4" required></textarea>
+
+    <label>Image URL (optional)</label>
+    <input type="url" name="imageUrl">
+
+    <label>Cost per Click (€)</label>
+    <input type="number" step="0.01" name="cpc" required>
+
+    <label>Total Budget (€)</label>
+    <input type="number" step="0.01" name="budget" required>
+
+    <label>N-grams (comma-separated)</label>
+    <input type="text" name="ngrams"
+           placeholder="database course, dbislab, informatik tu kl"
+           required>
+
+    <button type="submit">Create Advertisement</button>
+</form>
+
+</body>
+</html>

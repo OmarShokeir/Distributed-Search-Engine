@@ -1,0 +1,86 @@
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         version="6.0">
+
+    <display-name>Web Search Engine</display-name>
+
+    <!-- 2.3 http://.../is-project/ index.html ->  -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- 2.3: Rate Limit Filter -->
+    <filter>
+        <filter-name>RateLimitFilter</filter-name>
+        <filter-class>rptu.group04.websearch.web.RateLimitFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>RateLimitFilter</filter-name>
+        <!-- Filter on everything -->
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- 2.3: Network Access Filter -->
+    <filter>
+        <filter-name>NetworkAccessFilter</filter-name>
+        <filter-class>rptu.group04.websearch.web.NetworkAccessFilter</filter-class>
+        <init-param>
+            <param-name>allowedIPs</param-name>
+            <!--
+                127.0.0.1       -> IPv4 localhost
+                0:0:0:0:0:0:0:1 -> IPv6 localhost
+                131.246.        -> RPTU network
+            -->
+            <param-value>127.0.0.1, 0:0:0:0:0:0:0:1, 131.246.</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>NetworkAccessFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+
+    <servlet>
+        <servlet-name>SearchServlet</servlet-name>
+        <servlet-class>rptu.group04.websearch.web.SearchServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SearchServlet</servlet-name>
+        <url-pattern>/search</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>JsonSearchServlet</servlet-name>
+        <servlet-class>rptu.group04.websearch.web.JsonSearchServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>JsonSearchServlet</servlet-name>
+        <url-pattern>/json</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ImageSearchServlet</servlet-name>
+        <servlet-class>rptu.group04.websearch.web.ImageSearchServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ImageSearchServlet</servlet-name>
+        <url-pattern>/images</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminServlet</servlet-name>
+        <servlet-class>rptu.group04.websearch.web.AdminServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminServlet</servlet-name>
+        <url-pattern>/admin</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>MetaSearchServlet</servlet-name>
+        <servlet-class>rptu.group04.websearch.web.MetaSearchServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>MetaSearchServlet</servlet-name>
+        <url-pattern>/meta</url-pattern>
+    </servlet-mapping>
+</web-app>

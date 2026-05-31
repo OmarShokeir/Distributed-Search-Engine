@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Group 04 Web Search</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: lightgray;
+
+            text-align: center;
+
+            margin: 0;
+            padding: 0;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        h1 {
+            color: #151515;
+            font-weight: 300;
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+        }
+
+        form {
+            display: flex;
+            width: 600px;
+
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflox: hidden;
+        }
+
+        select {
+            border: none;
+            border-left: 1px solid #dfe1e5;
+            background-color: transparent;
+            font-size: 14px;
+            padding: 0 10px;
+            color: #555;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            border: none;
+            padding: 14px 22px;
+            font-size: 16px;
+            outline: none;
+            background-color: transparent;
+        }
+
+        button[type="submit"] {
+            border: none;
+            border-top-right-radius: 24px;
+            border-bottom-right-radius: 24px;
+            background-color: #2680e0;
+            color: white;
+            padding: 0 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #246ebd;
+        }
+    </style>
+</head>
+<body>
+<h1>Group 04 Web Search</h1>
+<form action="search" method="get">
+    <input type="text" name="q" placeholder="Enter your query..." required>
+    <select name="lang">
+        <option value="ALL">All Languages</option>
+        <option value="en">English</option>
+        <option value="de">German</option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+</body>
+</html>
